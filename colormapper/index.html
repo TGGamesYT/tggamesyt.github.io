@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Color Remapper</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
@@ -13,7 +13,8 @@ aside{background:var(--panel);border-right:1px solid var(--line);overflow:auto;p
 main{display:flex;flex-direction:column;min-width:0}
 h1{font-size:16px;margin:0 0 12px}
 h2{font-size:12px;font-weight:600;color:var(--mute);margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
-h1+h2{border:0;padding:0;margin-top:0}
+section:first-of-type>h2{border:0;padding:0;margin-top:0}
+.tabs{display:none}
 button,.btn{background:#2a2d35;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
 button:hover,.btn:hover{border-color:var(--acc)}
 button.on{background:var(--acc2);border-color:var(--acc)}
@@ -25,8 +26,8 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .row{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
 .row>label{color:var(--mute);min-width:70px}
 .grow{flex:1}
-#gbar{position:relative;height:30px;border-radius:6px;border:1px solid var(--line);margin:14px 6px 8px;cursor:copy}
-.stop{position:absolute;top:-9px;width:14px;height:48px;margin-left:-7px;cursor:grab}
+#gbar{touch-action:none;position:relative;height:30px;border-radius:6px;border:1px solid var(--line);margin:14px 6px 8px;cursor:copy}
+.stop{touch-action:none;position:absolute;top:-9px;width:14px;height:48px;margin-left:-7px;cursor:grab}
 .stop i{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #000}
 .stop.sel i{border-color:var(--acc);box-shadow:0 0 0 2px #000}
 .hint{color:var(--mute);font-size:12px}
@@ -46,30 +47,56 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .th b{position:absolute;top:2px;width:18px;height:18px;line-height:16px;text-align:center;background:#000a;border-radius:4px;font-size:11px}
 .th .dl{right:2px}.th .rm{left:2px}
 .th b:hover{background:var(--acc2)}
-@media(max-width:800px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;overflow:auto}aside{border:0}#stage{min-height:60vh}}
+@media(max-width:800px){
+ body{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+ main{order:1;flex:1;min-height:0}
+ aside{order:2;flex:0 0 auto;height:38vh;height:38dvh;border:0;border-top:1px solid var(--line);padding:0 14px calc(14px + env(safe-area-inset-bottom))}
+ aside h1,section>h2{display:none}
+ .tabs{display:flex;gap:4px;position:sticky;top:0;z-index:3;background:var(--panel);padding:8px 0 10px}
+ .tabs button{flex:1;padding:8px 2px}
+ section{display:none}
+ section.active{display:block}
+ button,.btn,input[type=text]{min-height:40px}
+ .btn{display:flex;align-items:center;justify-content:center}
+ input[type=text]{font-size:16px}
+ input[type=color]{width:44px;height:40px}
+ .row>label{min-width:64px}
+ .bar{padding:8px 10px;flex-wrap:nowrap;overflow-x:auto}
+ .bar>*{flex:0 0 auto}
+ #name{display:none}
+ #stage{padding:10px}
+ #list{padding:8px 10px;min-height:88px}
+ .th{width:80px}
+ .th b{width:24px;height:24px;line-height:22px;font-size:14px}
+ #gbar{height:36px;margin:16px 16px 10px}
+ .stop{width:32px;margin-left:-16px}
+ .stop i{left:7px;width:18px;height:18px}
+}
 </style>
 </head>
 <body>
 <aside>
   <h1>Color Remapper</h1>
+  <div class="tabs"><button data-t="img">Images</button><button data-t="col">Colors</button><button data-t="sel">Select</button><button data-t="exp">Export</button></div>
 
-  <h2>Images</h2>
+  <section data-tab="img"><h2>Images</h2>
   <div class="row">
     <label class="btn grow" style="text-align:center">Add images<input type="file" id="fImg" multiple accept="image/*" hidden></label>
     <label class="btn grow" style="text-align:center">Add ZIP<input type="file" id="fZip" accept=".zip" hidden></label>
   </div>
-  <div class="row"><button id="clearAll" class="grow">Remove all</button></div>
+  <div class="row"><button id="clearAll" class="grow">Remove all</button></div></section>
 
-  <h2>Target colors</h2>
+  <section data-tab="col"><h2>Target colors</h2>
   <div id="gbar" title="Click the bar to add a color stop"></div>
   <div class="row">
     <input type="color" id="gcol">
     <input type="text" id="ghex" class="grow" maxlength="7" spellcheck="false">
     <button id="gdel">Remove</button>
   </div>
-  <div class="row"><button id="grev">Reverse</button><span class="hint">One color keeps the image's own light/dark steps. Two or more map dark → light along the line.</span></div>
+  <div class="row"><label class="btn grow" style="text-align:center">Import colors from image<input type="file" id="fPal" accept="image/*" hidden></label></div>
+  <div class="row"><button id="grev">Reverse</button><span class="hint">One color keeps the image's own light/dark steps. Two or more map dark → light along the line.</span></div></section>
 
-  <h2>Selection</h2>
+  <section data-tab="sel"><h2>Selection</h2>
   <p class="hint" style="margin:0 0 8px">Only the selected area gets recolored. The rest is left untouched.</p>
   <div class="row"><label>Tool</label>
     <button id="tRect" class="on">Rectangle</button><button id="tFill">Fill</button></div>
@@ -81,17 +108,19 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <button id="selAll">Select all</button><button id="selNone">Select none</button><button id="selInv">Invert</button>
   </div>
   <div class="row"><button id="selCopy" class="grow">Copy selection to same-size images</button></div>
-  <div class="hint" id="selInfo"></div>
+  <div class="hint" id="selInfo"></div></section>
 
-  <h2>Export</h2>
+  <section data-tab="exp"><h2>Export</h2>
   <div class="row"><input type="text" id="find" placeholder="Rename: find" class="grow"><input type="text" id="repl" placeholder="replace with" class="grow"></div>
   <div class="row"><button id="dlOne" class="grow">Download this image</button></div>
   <div class="row"><button id="dlZip" class="pri grow">Download all as ZIP</button></div>
-  <div class="hint">Exports are PNG.</div>
+  <div class="hint">Exports are PNG.</div></section>
 </aside>
 
 <main>
   <div class="bar">
+    <button id="bUndo" title="Undo (Ctrl+Z)">↶ Undo</button><button id="bRedo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button>
+    <div class="sp"></div>
     <button id="vOrig">Original</button><button id="vRes" class="on">Result</button>
     <button id="vSel" class="on">Show selection</button>
     <div class="sp"></div>
@@ -113,7 +142,42 @@ const S = {
   stops: [{pos:0, color:'#2b2a6e'}, {pos:1, color:'#f2c14e'}], sel: 0,
   tool: 'rect', add: true, contig: true, view: 'res', showSel: true
 };
-let lut = null;
+let lut = null, lastG = '';
+
+/* ---------- undo / redo ---------- */
+const H = {u:[], r:[]};
+function pushH(e){ H.u.push(e); if(H.u.length>100) H.u.shift(); H.r=[]; updHist(); }
+function updHist(){ $('bUndo').disabled=!H.u.length; $('bRedo').disabled=!H.r.length; }
+function afterH(e){
+  const prev = cur();
+  if(e.img){ const k=S.imgs.indexOf(e.img); if(k>=0) S.cur=k; }
+  S.cur = Math.min(S.cur, S.imgs.length-1);
+  if(S.cur<0 && S.imgs.length) S.cur=0;
+  refreshAll(); if(cur()!==prev) fit(); updHist();
+}
+function undo(){ const e=H.u.pop(); if(!e) return; e.undo(); H.r.push(e); afterH(e); }
+function redo(){ const e=H.r.pop(); if(!e) return; e.redo(); H.u.push(e); afterH(e); }
+addEventListener('keydown',e=>{
+  if(!(e.ctrlKey||e.metaKey) || (e.target.tagName==='INPUT' && e.target.type==='text')) return;
+  const k=e.key.toLowerCase();
+  if(k==='z'){ e.preventDefault(); e.shiftKey?redo():undo(); } else if(k==='y'){ e.preventDefault(); redo(); }
+});
+$('bUndo').onclick=undo; $('bRedo').onclick=redo;
+function editMask(img,fn){
+  const before=new Uint8Array(img.mask); fn(img.mask);
+  let same=true; for(let i=0;i<before.length;i++) if(before[i]!==img.mask[i]){ same=false; break; }
+  if(same) return;
+  const after=new Uint8Array(img.mask); img.result=null;
+  pushH({img, undo(){ img.mask=new Uint8Array(before); img.result=null; }, redo(){ img.mask=new Uint8Array(after); img.result=null; }});
+}
+const snapG = ()=>JSON.stringify({s:S.stops, sel:S.sel});
+function applyG(j){ const o=JSON.parse(j); S.stops=o.s; S.sel=Math.min(o.sel,o.s.length-1); lastG=j; buildLut(); invalidate(); renderGradient(); }
+function recordG(){
+  const now=snapG(); if(now===lastG) return; const t=Date.now(), top=H.u[H.u.length-1];
+  if(top && top.g && t-top.t<700){ top.after=now; top.t=t; H.r=[]; updHist(); }
+  else pushH({g:true, before:lastG, after:now, t, undo(){ applyG(this.before); }, redo(){ applyG(this.after); }});
+  lastG=now;
+}
 
 /* ---------- color helpers ---------- */
 const hex2rgb = h => { h=h.replace('#',''); if(h.length===3) h=[...h].map(c=>c+c).join(''); const v=parseInt(h,16); return [(v>>16)&255,(v>>8)&255,v&255]; };
@@ -184,23 +248,27 @@ function loadBlob(blob, name, path){
   });
 }
 async function addFiles(files){
-  for(const f of files){ const i = await loadBlob(f, f.name); if(i) S.imgs.push(i); }
-  if(S.cur<0 && S.imgs.length) select(0); else refreshAll();
+  const list=[]; for(const f of files){ const i = await loadBlob(f, f.name); if(i) list.push(i); }
+  addImgs(list);
+}
+function addImgs(list){
+  if(!list.length) return; const at=S.imgs.length; S.imgs.push(...list);
+  pushH({undo(){ S.imgs.splice(at,list.length); }, redo(){ S.imgs.splice(at,0,...list); }});
+  if(S.cur<0){ select(0); setTab('col'); } else refreshAll();
 }
 $('fImg').onchange = async e => { await addFiles(e.target.files); e.target.value=''; };
 $('fZip').onchange = async e => {
   const f = e.target.files[0]; if(!f) return;
-  const zip = await JSZip.loadAsync(f);
+  const zip = await JSZip.loadAsync(f), list=[];
   for(const path in zip.files){
     const file = zip.files[path];
     if(file.dir || !/\.(png|jpe?g|webp|gif|bmp)$/i.test(path) || path.includes('__MACOSX')) continue;
     const i = await loadBlob(await file.async('blob'), path.split('/').pop(), path);
-    if(i) S.imgs.push(i);
+    if(i) list.push(i);
   }
-  e.target.value='';
-  if(S.cur<0 && S.imgs.length) select(0); else refreshAll();
+  e.target.value=''; addImgs(list);
 };
-$('clearAll').onclick = ()=>{ S.imgs=[]; S.cur=-1; refreshAll(); };
+$('clearAll').onclick = ()=>{ if(!S.imgs.length) return; const old=S.imgs; S.imgs=[]; S.cur=-1; pushH({undo(){ S.imgs=old; }, redo(){ S.imgs=[]; }}); refreshAll(); };
 
 /* ---------- gradient UI ---------- */
 function renderGradient(){
@@ -225,7 +293,7 @@ function renderGradient(){
   $('gdel').disabled = S.stops.length<2;
 }
 function gradChanged(rebuildUI=true){
-  buildLut(); invalidate();
+  recordG(); buildLut(); invalidate();
   rebuildUI ? renderGradient() : syncBar();
   draw();
 }
@@ -243,6 +311,16 @@ $('gcol').oninput = e=>{ S.stops[S.sel].color=e.target.value; $('ghex').value=e.
 $('ghex').oninput = e=>{ if(okHex(e.target.value)){ const h=rgb2hex(hex2rgb(e.target.value)); S.stops[S.sel].color=h; gradChanged(); } };
 $('ghex').onblur = ()=>renderGradient();
 $('gdel').onclick = ()=>{ if(S.stops.length<2) return; S.stops.splice(S.sel,1); S.sel=Math.max(0,S.sel-1); gradChanged(); };
+$('fPal').onchange = async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  const im=await loadBlob(f,f.name); if(!im) return;
+  const d=im.orig.data, seen=new Map();
+  for(let i=0;i<d.length;i+=4){ if(d[i+3]===0) continue; const k=(d[i]<<16)|(d[i+1]<<8)|d[i+2]; if(!seen.has(k)) seen.set(k,[d[i],d[i+1],d[i+2]]); }
+  let cols=[...seen.values()].sort((a,b)=>lum(...a)-lum(...b));
+  if(!cols.length) return;
+  const MAX=12; if(cols.length>MAX) cols=Array.from({length:MAX},(_,i)=>cols[Math.round(i*(cols.length-1)/(MAX-1))]);
+  S.stops=cols.map((c,i)=>({pos:cols.length>1?i/(cols.length-1):0, color:rgb2hex(c)})); S.sel=0; gradChanged();
+};
 $('grev').onclick = ()=>{ S.stops.forEach(s=>s.pos=1-s.pos); gradChanged(); };
 
 /* ---------- selection tools ---------- */
@@ -254,11 +332,14 @@ $('contig').onclick=()=>{ S.contig=!S.contig; $('contig').classList.toggle('on',
 $('sens').oninput=e=>$('sensV').textContent=e.target.value;
 const cur = ()=>S.imgs[S.cur];
 function maskChanged(){ const i=cur(); if(i) i.result=null; draw(); }
-$('selAll').onclick=()=>{ cur()?.mask.fill(1); maskChanged(); };
-$('selNone').onclick=()=>{ cur()?.mask.fill(0); maskChanged(); };
-$('selInv').onclick=()=>{ const i=cur(); if(!i) return; for(let k=0;k<i.mask.length;k++) i.mask[k]^=1; maskChanged(); };
-$('selCopy').onclick=()=>{ const a=cur(); if(!a) return;
-  S.imgs.forEach(b=>{ if(b!==a && b.w===a.w && b.h===a.h){ b.mask=new Uint8Array(a.mask); b.result=null; } }); };
+$('selAll').onclick=()=>{ const i=cur(); if(i) editMask(i,m=>m.fill(1)); maskChanged(); };
+$('selNone').onclick=()=>{ const i=cur(); if(i) editMask(i,m=>m.fill(0)); maskChanged(); };
+$('selInv').onclick=()=>{ const i=cur(); if(!i) return; editMask(i,m=>{ for(let k=0;k<m.length;k++) m[k]^=1; }); maskChanged(); };
+$('selCopy').onclick=()=>{ const a=cur(); if(!a) return; const ch=[];
+  S.imgs.forEach(b=>{ if(b!==a && b.w===a.w && b.h===a.h) ch.push({b, before:new Uint8Array(b.mask), after:new Uint8Array(a.mask)}); });
+  if(!ch.length) return;
+  const set=k=>ch.forEach(c=>{ c.b.mask=new Uint8Array(c[k]); c.b.result=null; });
+  set('after'); pushH({undo(){ set('before'); }, redo(){ set('after'); }}); draw(); };
 
 function fillAt(img,x,y){
   const d=img.orig.data, w=img.w, h=img.h, v=S.add?1:0, thr=(($('sens').value/100)*441.7)**2;
@@ -284,14 +365,14 @@ function pos(e){ const r=cv.getBoundingClientRect(), i=cur();
   return [Math.min(i.w-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*i.w))), Math.min(i.h-1,Math.max(0,Math.floor((e.clientY-r.top)/r.height*i.h)))]; }
 cv.onpointerdown = e=>{
   const i=cur(); if(!i) return; const [x,y]=pos(e);
-  if(S.tool==='fill'){ fillAt(i,x,y); maskChanged(); return; }
+  if(S.tool==='fill'){ editMask(i,()=>fillAt(i,x,y)); maskChanged(); return; }
   drag={x,y,x2:x,y2:y}; cv.setPointerCapture(e.pointerId); showBox();
 };
 cv.onpointermove = e=>{ if(!drag) return; [drag.x2,drag.y2]=pos(e); showBox(); };
 cv.onpointerup = e=>{
   if(!drag) return; const i=cur(), v=S.add?1:0;
   const x0=Math.min(drag.x,drag.x2), x1=Math.max(drag.x,drag.x2), y0=Math.min(drag.y,drag.y2), y1=Math.max(drag.y,drag.y2);
-  for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) i.mask[y*i.w+x]=v;
+  editMask(i,m=>{ for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++) m[y*i.w+x]=v; });
   drag=null; box.style.display='none'; maskChanged();
 };
 function showBox(){ const z=zoomF(), x0=Math.min(drag.x,drag.x2), y0=Math.min(drag.y,drag.y2);
@@ -328,7 +409,8 @@ function renderList(){
     const d=document.createElement('div'); d.className='th'+(k===S.cur?' sel':''); d.title=im.path;
     d.innerHTML=`<img src="${im.url}"><span>${im.name}</span><b class="rm" title="Remove">×</b><b class="dl" title="Download this image">↓</b>`;
     d.onclick=()=>select(k);
-    d.querySelector('.rm').onclick=e=>{ e.stopPropagation(); S.imgs.splice(k,1); S.cur=Math.min(S.cur,S.imgs.length-1); if(S.cur>=0&&k<=S.cur&&k!==S.cur) {} refreshAll(); fit(); };
+    d.querySelector('.rm').onclick=e=>{ e.stopPropagation(); S.imgs.splice(k,1); if(k<S.cur) S.cur--; S.cur=Math.min(S.cur,S.imgs.length-1);
+      pushH({img:im, undo(){ S.imgs.splice(k,0,im); }, redo(){ S.imgs.splice(k,1); }}); refreshAll(); fit(); };
     d.querySelector('.dl').onclick=async e=>{ e.stopPropagation(); save(await toBlob(im), outName(im.name)); };
     L.appendChild(d);
   });
@@ -349,9 +431,17 @@ $('dlZip').onclick=async()=>{
   save(await zip.generateAsync({type:'blob'}),'remapped.zip');
 };
 
+/* ---------- tabs (mobile) ---------- */
+function setTab(t){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('section[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+setTab('img');
+
 /* ---------- init ---------- */
 addEventListener('resize',()=>{ if(cur()) fit(); });
-buildLut(); renderGradient(); draw();
+buildLut(); lastG=snapG(); renderGradient(); draw(); updHist();
 </script>
 </body>
 </html>
