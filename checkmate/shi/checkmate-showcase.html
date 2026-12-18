@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171b17">
+<title>Checkmate — A Minecraft Chess Mod</title>
+<style>
+:root{--light:#EEEED2;--green:#769656;--deep:#263b24;--ink:#172016;--muted:#aeb9a8;--panel:#202820;--panel2:#293329;--line:#3a4938}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#171b17;color:#f4f4e8;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.brand{font-weight:900;letter-spacing:.08em;font-size:1.05rem;display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--green);color:#fff;font-size:20px}
+.navlinks{display:flex;gap:26px;color:#c5cec0;font-size:.9rem}.navlinks a:hover{color:var(--light)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;background:#76965620;border:1px solid #76965666;color:#cfe0bd;font-size:.78rem;font-weight:700;letter-spacing:.04em}
+.hero{padding:76px 0 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+h1{font-size:clamp(3.2rem,7vw,5.7rem);line-height:.96;letter-spacing:-.07em;margin:19px 0 22px}.accent{color:#a8c887}.lead{color:#bdc8b7;max-width:570px;font-size:1.08rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{border:0;border-radius:10px;padding:12px 18px;font-weight:800;font-size:.92rem;cursor:pointer;transition:.18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:var(--green);color:white}.secondary{background:#ffffff0b;color:#edf2e8;border:1px solid #ffffff24}
+.hero-art{position:relative;background:linear-gradient(145deg,#293729,#1c241d);border:1px solid var(--line);border-radius:22px;padding:15px;box-shadow:0 24px 70px #0006;transform:rotate(1deg)}
+.hero-art img{width:100%;height:330px;object-fit:contain;display:block;border-radius:12px;background:#151b15}
+.art-caption{display:flex;justify-content:space-between;align-items:center;padding:13px 5px 2px;color:#b9c5b2;font-size:.8rem}
+section{padding:76px 0;border-top:1px solid #ffffff10}.eyebrow{color:#a8c887;font-size:.75rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.045em;line-height:1.1;margin:10px 0 15px}.section-lead{color:#aeb9a8;max-width:680px;margin:0 0 30px}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.ingame{width:100%;min-height:290px;object-fit:cover;background:#202820;border:1px solid var(--line);border-radius:17px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}.feature{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px}.feature .symbol{font-size:1.5rem}.feature h3{margin:9px 0 5px;font-size:1.05rem}.feature p{margin:0;color:#aeb9a8;font-size:.9rem}
+.demo{background:#1c241d;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:30px}
+.demo-top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}.demo-top label{font-size:.85rem;color:#c1cdb9;font-weight:700}.demo-top select{margin-left:9px;background:#111811;color:#f3f5ed;border:1px solid #53634e;border-radius:8px;padding:9px 12px}
+.game-layout{display:grid;grid-template-columns:minmax(260px,1fr) 260px;gap:22px;align-items:start}
+.board{width:min(100%,520px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);border:7px solid #121812;border-radius:8px;overflow:hidden;box-shadow:0 12px 30px #0005;margin:auto}
+.square{display:grid;place-items:center;font-size:clamp(1.35rem,4vw,2.7rem);line-height:1;user-select:none}.square.light{background:var(--light)}.square.dark{background:var(--green)}.square.piece{ text-shadow:0 1px 2px #0004}
+.players{display:grid;gap:12px}.player{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:14px}.player-head{display:flex;align-items:center;gap:11px}.avatar{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#40583a;font-weight:900;font-size:1.1rem}.player-name{font-weight:800}.player-tag{font-size:.72rem;color:#aeb9a8}.clock{font-variant-numeric:tabular-nums;font-size:1.8rem;font-weight:900;letter-spacing:.04em;margin-top:10px;color:#f1f3e8}.clock.active{color:#c6e4a5}.game-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}.game-buttons button{padding:10px 8px;font-size:.8rem}.notice{font-size:.78rem;color:#9eaa98;min-height:20px;margin-top:9px}
+.pieces-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.piece-chip{background:#202820;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:#e5eadf;font-size:.9rem}
+.wip{background:linear-gradient(120deg,#273725,#1b231c);border:1px solid #526746;border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr .9fr;gap:25px;align-items:center}.wip img{width:100%;height:230px;object-fit:cover;border-radius:13px;background:#151b15;border:1px solid #ffffff18}
+footer{padding:30px 0;color:#84917f;font-size:.82rem;border-top:1px solid #ffffff10}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){.hero,.intro-grid,.wip{grid-template-columns:1fr}.hero{padding-top:55px}.hero-art{max-width:600px}.feature-grid{grid-template-columns:1fr 1fr}.game-layout{grid-template-columns:1fr}.players{grid-template-columns:1fr 1fr}.game-buttons{grid-column:1/-1}}
+@media(max-width:540px){.navlinks{gap:12px;font-size:.78rem}.navlinks a:nth-child(2){display:none}.feature-grid{grid-template-columns:1fr}.players{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1120px)}section{padding:56px 0}.hero-art img{height:240px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<nav>
+  <a class="brand" href="#"><span class="brand-mark">♞</span> CHECKMATE</a>
+  <div class="navlinks"><a href="#about">About</a><a href="#features">Features</a><a href="#showcase">Showcase</a><a href="#roadmap">WIP</a></div>
+</nav>
+</header>
+<main>
+<div class="wrap">
+<section class="hero" style="border:0">
+  <div>
+    <span class="pill">♟ A MINECRAFT MOD BY TGdoesCode</span>
+    <h1>Make your next move.<br><span class="accent">In Minecraft.</span></h1>
+    <p class="lead">Checkmate brings the timeless strategy of chess into your Minecraft world. Set up a board, challenge a friend, and play the game one move at a time.</p>
+    <div class="actions"><a class="btn primary" href="#showcase">Explore the mod ↓</a><a class="btn secondary" href="#about">What is Checkmate?</a></div>
+  </div>
+  <div class="hero-art">
+    <img src="title.png" alt="Checkmate title artwork" onerror="this.alt='Add title.png beside this HTML file';this.style.objectFit='contain'">
+    <div class="art-caption"><span>CHECKMATE</span><span>THE BOARD IS YOURS.</span></div>
+  </div>
+</section>
+</div>
+<section id="about">
+<div class="wrap">
+  <div class="intro-grid">
+    <div><div class="eyebrow">THE PROJECT</div><h2>A classic game, built into your world.</h2>
+      <p class="section-lead">Checkmate is a Minecraft mod created by <strong>TGdoesCode</strong>. It adds a playable chess experience to the game, bringing the board, pieces, and match interface into the blocky world you already know.</p>
+      <p class="section-lead">Whether you're setting up a quick match or settling in for a longer game, Checkmate is all about making chess feel at home in Minecraft.</p>
+    </div>
+    <img class="ingame" src="ingame.png" alt="In-game Checkmate project screenshot" onerror="this.alt='Add ingame.png beside this HTML file'">
+  </div>
+</div>
+</section>
+<section id="features">
+<div class="wrap">
+  <div class="eyebrow">WHAT'S ON THE BOARD</div><h2>Everything you need to play.</h2>
+  <p class="section-lead">A familiar chess experience, with the flexibility and atmosphere of Minecraft.</p>
+  <div class="feature-grid">
+    <article class="feature"><div class="symbol">▦</div><h3>Adjustable board size</h3><p>Change the board dimensions to fit your setup and the space around it.</p></article>
+    <article class="feature"><div class="symbol">♟</div><h3>The full set</h3><p>Bring pawns, rooks, knights, bishops, queens, and kings to the board.</p></article>
+    <article class="feature"><div class="symbol">♜</div><h3>Chess mechanics</h3><p>Play with the familiar movement rules and the strategy that makes chess timeless.</p></article>
+    <article class="feature"><div class="symbol">◷</div><h3>Player clocks</h3><p>Keep an eye on each player's remaining time during the match.</p></article>
+    <article class="feature"><div class="symbol">▣</div><h3>Player profiles</h3><p>Clear player cards keep both sides of the match easy to read.</p></article>
+    <article class="feature"><div class="symbol">⚑</div><h3>Match actions</h3><p>Offer a draw or resign from the current game through the match controls.</p></article>
+  </div>
+</div>
+</section>
+<section id="showcase">
+<div class="wrap">
+  <div class="eyebrow">INTERFACE PREVIEW</div><h2>Your match at a glance.</h2>
+  <p class="section-lead">A small interactive mock-up of the board and match HUD. Use the selector to preview different board sizes; the controls below are illustrative UI actions.</p>
+  <div class="demo">
+    <div class="demo-top">
+      <strong>♞ Match preview</strong>
+      <label for="boardSize">Board size
+        <select id="boardSize"><option value="8">8 × 8 · Classic</option><option value="6">6 × 6 · Compact</option><option value="10">10 × 10 · Large</option></select>
+      </label>
+    </div>
+    <div class="game-layout">
+      <div id="board" class="board" aria-label="Chessboard preview"></div>
+      <aside class="players">
+        <div class="player"><div class="player-head"><div class="avatar">TG</div><div><div class="player-name">TGdoesCode</div><div class="player-tag">WHITE · PLAYER 1</div></div></div><div class="clock active" id="clock1">10:00</div></div>
+        <div class="player"><div class="player-head"><div class="avatar" style="background:#66533c">?</div><div><div class="player-name">Opponent</div><div class="player-tag">BLACK · PLAYER 2</div></div></div><div class="clock" id="clock2">10:00</div></div>
+        <div class="game-buttons"><button class="btn secondary" id="drawBtn">Offer draw</button><button class="btn secondary" id="resignBtn">Resign</button></div>
+        <div class="notice" id="notice" aria-live="polite">Waiting for the first move…</div>
+      </aside>
+    </div>
+    <div class="pieces-row"><span class="piece-chip">♙ Pawn</span><span class="piece-chip">♖ Rook</span><span class="piece-chip">♘ Knight</span><span class="piece-chip">♗ Bishop</span><span class="piece-chip">♕ Queen</span><span class="piece-chip">♔ King</span></div>
+  </div>
+</div>
+</section>
+<section id="roadmap">
+<div class="wrap">
+  <div class="wip">
+    <div><div class="eyebrow">STILL IN DEVELOPMENT</div><h2>Something is lurking beyond the board…</h2>
+      <p class="section-lead">We're also working on an enemy for the game. Because what's a new Minecraft project without a little trouble to keep things interesting? Stay tuned — this part is still a work in progress.</p>
+      <span class="pill">⚒ MORE TO COME</span>
+    </div>
+    <img src="wip.gif" alt="Work in progress enemy teaser animation" onerror="this.alt='Add wip.gif beside this HTML file'">
+  </div>
+</div>
+</section>
+</main>
+<footer><div class="wrap footer-inner"><span><strong>CHECKMATE</strong> · A Minecraft mod by TGdoesCode</span><span>Made for players who think a few moves ahead. ♟</span></div></footer>
+<script>
+const board=document.getElementById('board'), sizeSelect=document.getElementById('boardSize');
+const classic=[
+ ['♜','♞','♝','♛','♚','♝','♞','♜'],
+ ['♟','♟','♟','♟','♟','♟','♟','♟'],
+ ...Array.from({length:4},()=>Array(8).fill('')),
+ ['♙','♙','♙','♙','♙','♙','♙','♙'],
+ ['♖','♘','♗','♕','♔','♗','♘','♖']
+];
+function renderBoard(n){
+ board.style.gridTemplateColumns=`repeat(${n},1fr)`;board.innerHTML='';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+  const sq=document.createElement('div');sq.className='square '+((r+c)%2?'dark':'light');
+  let p='';
+  if(n===8)p=classic[r][c];
+  else if(r===0||r===n-1)p=['♜','♞','♝','♛','♚','♝','♞','♜'][c%8];
+  else if(r===1||r===n-2)p='♟';
+  if(r>=n-2&&p)p=['♖','♘','♗','♕','♔','♗','♘','♖'][c%8];
+  if(p){sq.textContent=p;sq.classList.add('piece');sq.style.color=(r<n/2)?'#25251f':'#fff';}
+  board.appendChild(sq);
+ }
+}
+sizeSelect.addEventListener('change',()=>renderBoard(Number(sizeSelect.value)));renderBoard(8);
+document.getElementById('drawBtn').addEventListener('click',()=>document.getElementById('notice').textContent='Draw offer sent (preview only).');
+document.getElementById('resignBtn').addEventListener('click',()=>document.getElementById('notice').textContent='Resignation selected (preview only).');
+</script>
+</body>
+</html>

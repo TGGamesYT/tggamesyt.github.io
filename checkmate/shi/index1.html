@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171b17">
+<title>Checkmate — A Minecraft Chess Mod</title>
+
+<style>
+:root {
+    --light: #EEEED2;
+    --green: #769656;
+    --deep: #263b24;
+    --ink: #172016;
+    --muted: #aeb9a8;
+    --panel: #202820;
+    --panel2: #293329;
+    --line: #3a4938;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #171b17;
+    color: #f4f4e8;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.wrap {
+    width: min(1120px, calc(100% - 40px));
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.brand img {
+    display: block;
+    height: 42px;
+    width: auto;
+    max-width: 180px;
+    object-fit: contain;
+}
+
+.navlinks {
+    display: flex;
+    gap: 26px;
+    color: #c5cec0;
+    font-size: .9rem;
+}
+
+.navlinks a:hover {
+    color: var(--light);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 440px;
+    padding: 100px 0;
+    display: flex;
+    align-items: center;
+    border: none;
+}
+
+.hero-content {
+    max-width: 780px;
+}
+
+h1 {
+    font-size: clamp(3.2rem, 8vw, 6rem);
+    line-height: .98;
+    letter-spacing: -.075em;
+    margin: 0 0 26px;
+}
+
+.accent {
+    color: #a8c887;
+}
+
+.lead {
+    color: #bdc8b7;
+    max-width: 650px;
+    font-size: 1.1rem;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    padding: 12px 19px;
+    font-weight: 800;
+    font-size: .92rem;
+    cursor: pointer;
+    transition: .18s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+}
+
+.primary {
+    background: var(--green);
+    color: white;
+}
+
+.secondary {
+    background: #ffffff0b;
+    color: #edf2e8;
+    border: 1px solid #ffffff24;
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    padding: 76px 0;
+    border-top: 1px solid #ffffff10;
+}
+
+.eyebrow {
+    color: #a8c887;
+    font-size: .75rem;
+    font-weight: 900;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -.045em;
+    line-height: 1.1;
+    margin: 10px 0 15px;
+}
+
+.section-lead {
+    color: #aeb9a8;
+    max-width: 680px;
+    margin: 0 0 20px;
+}
+
+/* ABOUT */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+    align-items: center;
+}
+
+.ingame {
+    width: 100%;
+    min-height: 290px;
+    object-fit: cover;
+    background: #202820;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+}
+
+/* FEATURES */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.feature {
+    padding: 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    transition: .2s;
+}
+
+.feature:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+}
+
+.feature .symbol {
+    font-size: 1.5rem;
+}
+
+.feature h3 {
+    margin: 9px 0 5px;
+    font-size: 1.05rem;
+}
+
+.feature p {
+    margin: 0;
+    color: #aeb9a8;
+    font-size: .9rem;
+}
+
+/* WIP */
+
+.wip {
+    background: linear-gradient(120deg, #273725, #1b231c);
+    border: 1px solid #526746;
+    border-radius: 22px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1fr .9fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.wip img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 13px;
+    background: #151b15;
+    border: 1px solid #ffffff18;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 99px;
+    background: #76965620;
+    border: 1px solid #76965666;
+    color: #cfe0bd;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 0;
+    color: #84917f;
+    font-size: .82rem;
+    border-top: 1px solid #ffffff10;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .intro-grid,
+    .wip {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+}
+
+@media(max-width: 540px) {
+    .navlinks {
+        gap: 12px;
+        font-size: .78rem;
+    }
+
+    .navlinks a:nth-child(2) {
+        display: none;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wrap {
+        width: min(100% - 28px, 1120px);
+    }
+
+    section {
+        padding: 56px 0;
+    }
+
+    .hero {
+        min-height: 380px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="wrap">
+    <nav>
+        <a class="brand" href="#" aria-label="Checkmate home">
+            <img src="title.png" alt="Checkmate">
+        </a>
+
+        <div class="navlinks">
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#roadmap">WIP</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="wrap">
+    <section class="hero">
+        <div class="hero-content">
+
+            <h1>
+                Checkmate.<br>
+                <span class="accent">Your move.</span>
+            </h1>
+
+            <p class="lead">
+                Bring the timeless game of chess into Minecraft.
+                Build your board, challenge your friends, and
+                experience a classic strategy game in an entirely
+                new environment.
+            </p>
+
+            <div class="actions">
+                <a class="btn primary" href="#about">
+                    Discover the mod ↓
+                </a>
+
+                <a class="btn secondary" href="#features">
+                    Explore features
+                </a>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="wrap">
+
+        <div class="intro-grid">
+
+            <div>
+                <div class="eyebrow">THE PROJECT</div>
+
+                <h2>
+                    A classic game,
+                    built into your world.
+                </h2>
+
+                <p class="section-lead">
+                    Checkmate is a Minecraft mod created by
+                    <strong>TGdoesCode</strong>.
+                    It introduces a playable chess experience
+                    into Minecraft, bringing the board, pieces,
+                    and match interface into the blocky world
+                    you already know.
+                </p>
+
+                <p class="section-lead">
+                    Set up a match, challenge another player,
+                    and put your strategic thinking to the test.
+                    Whether you're playing casually or planning
+                    several moves ahead, the board is yours.
+                </p>
+            </div>
+
+            <img
+                class="ingame"
+                src="ingame.png"
+                alt="Checkmate Minecraft gameplay screenshot"
+            >
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+
+<section id="features">
+    <div class="wrap">
+
+        <div class="eyebrow">WHAT'S ON THE BOARD</div>
+
+        <h2>Everything you need to play.</h2>
+
+        <p class="section-lead">
+            A familiar chess experience, with the flexibility
+            and atmosphere of Minecraft.
+        </p>
+
+        <div class="feature-grid">
+
+            <article class="feature">
+                <div class="symbol">▦</div>
+                <h3>Adjustable board size</h3>
+                <p>
+                    Change the board dimensions to fit your
+                    setup and the space around it.
+                </p>
+            </article>
+
+            <article class="feature">
+                <div class="symbol">♟</div>
+                <h3>The full chess set</h3>
+                <p>
+                    Bring pawns, rooks, knights, bishops,
+                    queens, and kings to the board.
+                </p>
+            </article>
+
+            <article class="feature">
+                <div class="symbol">♜</div>
+                <h3>Chess mechanics</h3>
+                <p>
+                    Play with familiar movement rules and
+                    the strategy that makes chess timeless.
+                </p>
+            </article>
+
+            <article class="feature">
+                <div class="symbol">◷</div>
+                <h3>Player clocks</h3>
+                <p>
+                    Keep track of each player's remaining
+                    time during a match.
+                </p>
+            </article>
+
+            <article class="feature">
+                <div class="symbol">▣</div>
+                <h3>Player profiles</h3>
+                <p>
+                    Dedicated player cards display both
+                    sides of the match.
+                </p>
+            </article>
+
+            <article class="feature">
+                <div class="symbol">⚑</div>
+                <h3>Match actions</h3>
+                <p>
+                    Offer a draw or resign from the
+                    current game through the match controls.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- WORK IN PROGRESS -->
+
+<section id="roadmap">
+    <div class="wrap">
+
+        <div class="wip">
+
+            <div>
+                <div class="eyebrow">STILL IN DEVELOPMENT</div>
+
+                <h2>
+                    Something is lurking
+                    beyond the board...
+                </h2>
+
+                <p class="section-lead">
+                    We're also working on an enemy for the game.
+                    Because what's a new Minecraft project without
+                    a little trouble to keep things interesting?
+
+                    Stay tuned — this part is still a work in progress.
+                </p>
+
+                <span class="pill">
+                    ⚒ MORE TO COME
+                </span>
+            </div>
+
+            <img
+                src="wip.gif"
+                alt="Work in progress enemy teaser"
+            >
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="wrap footer-inner">
+
+        <span>
+            <strong>CHECKMATE</strong>
+            · A Minecraft mod by TGdoesCode
+        </span>
+
+        <span>
+            Made for players who think a few moves ahead. ♟
+        </span>
+
+    </div>
+</footer>
+
+</body>
+</html>

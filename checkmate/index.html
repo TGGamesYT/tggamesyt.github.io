@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171b16">
+
+<title>Checkmate - Minecraft Chess</title>
+
+<style>
+:root {
+    --light: #EEEED2;
+    --green: #769656;
+    --green-dark: #526d3c;
+    --bg: #171b16;
+    --surface: #222820;
+    --surface-light: #2c3529;
+    --muted: #a4ad9b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--light);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* GENERAL */
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+section {
+    padding: 100px 0;
+}
+
+.eyebrow {
+    color: var(--green);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.section-heading {
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.section-heading p {
+    margin-top: 13px;
+    color: var(--muted);
+    max-width: 620px;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff12;
+    background: #171b16;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 0 5%;
+}
+
+.nav-logo {
+    height: 49px;
+    width: auto;
+    max-width: 220px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: var(--light);
+}
+
+.nav-button {
+    background: var(--green);
+    color: white;
+    padding: 9px 18px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at 75% 45%,
+            #76965626,
+            transparent 55%
+        ),
+        linear-gradient(120deg, #171b16, #20291d);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        #171b16 0%,
+        transparent 85%
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 670px;
+    padding: 100px 0;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 540px;
+    font-size: 17px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.button {
+    padding: 13px 23px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 750;
+    transition: .2s;
+}
+
+.button-primary {
+    background: var(--green);
+    color: white;
+}
+
+.button-primary:hover {
+    background: #88a968;
+    transform: translateY(-2px);
+}
+
+.button-secondary {
+    border: 1px solid #ffffff35;
+    color: var(--light);
+}
+
+.button-secondary:hover {
+    background: #ffffff10;
+}
+
+/* FEATURES */
+
+.features {
+    background: var(--bg);
+    color: var(--light);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature-card {
+    padding: 27px;
+    background: var(--surface);
+    border: 1px solid #ffffff15;
+    border-radius: 8px;
+    transition: .2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--green);
+}
+
+.feature-icon {
+    width: 43px;
+    height: 43px;
+    background: #76965625;
+    color: #a4c47f;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* GAMEPLAY SHOWCASE */
+
+.gameplay {
+    background: #20271e;
+}
+
+.gameplay-layout {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.gameplay-image {
+    overflow: hidden;
+    border-radius: 9px;
+    border: 1px solid #ffffff20;
+    background: var(--surface);
+    box-shadow: 0 20px 70px #00000050;
+}
+
+.gameplay-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+}
+
+.gameplay-description h2 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.gameplay-description p {
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+/* DETAILS */
+
+.details {
+    background: var(--bg);
+}
+
+.detail-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.detail {
+    padding: 28px;
+    border-left: 3px solid var(--green);
+    background: var(--surface);
+    border-radius: 0 7px 7px 0;
+}
+
+.detail h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.detail p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* WORK IN PROGRESS */
+
+.wip {
+    background: #171b16;
+    text-align: center;
+    overflow: hidden;
+}
+
+.wip .section-heading {
+    margin-bottom: 35px;
+}
+
+.wip .section-heading p {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.wip-media {
+    width: min(700px, 100%);
+    height: 330px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+    background: #171b16;
+    border: 1px solid #ffffff18;
+    box-shadow: 0 15px 50px #00000040;
+    isolation: isolate;
+}
+
+.wip-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    image-rendering: auto;
+    transform: translateZ(0);
+}
+
+.wip-caption {
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--green);
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* CREDITS */
+
+.credits {
+    background: #20271e;
+    color: var(--light);
+    padding: 65px 0;
+    border-top: 1px solid #ffffff10;
+}
+
+.credits-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.credits h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.credits p {
+    color: var(--muted);
+    max-width: 620px;
+    font-size: 14px;
+}
+
+.dev-link {
+    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color .2s;
+}
+
+.dev-link:hover {
+    color: #a4c47f;
+}
+
+.credit-tag {
+    flex-shrink: 0;
+    background: #76965625;
+    color: #a4c47f;
+    padding: 12px 19px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+/* FOOTER */
+
+footer {
+    background: #111510;
+    padding: 25px 5%;
+    text-align: center;
+    color: #687262;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gameplay-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .gameplay-image img {
+        height: 330px;
+    }
+
+    .credits-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 550px) {
+    nav {
+        height: 70px;
+    }
+
+    .nav-logo {
+        height: 39px;
+        max-width: 165px;
+    }
+
+    .nav-links {
+        gap: 13px;
+        font-size: 12px;
+    }
+
+    .nav-links a:nth-child(2) {
+        display: none;
+    }
+
+    .hero {
+        min-height: 490px;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .feature-grid,
+    .detail-list {
+        grid-template-columns: 1fr;
+    }
+
+    .wip-media {
+        height: 230px;
+    }
+
+    .gameplay-image img {
+        height: 240px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#home">
+        <img
+            src="title.png"
+            alt="Project logo"
+            class="nav-logo"
+        >
+    </a>
+
+    <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#gameplay">Showcase</a>
+        <a href="#development">Development</a>
+        <a href="#gameplay" class="nav-button">Explore</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                A chess experience inside Minecraft
+            </div>
+
+            <h1>
+                Bring the game of kings into Minecraft.
+            </h1>
+
+            <p>
+                A fully-featured chess experience inside Minecraft.
+                Play with friends, customize your board, and enjoy
+                the classic game with an entirely new setting.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#features" class="button button-primary">
+                    Discover the features
+                </a>
+
+                <a href="#gameplay" class="button button-secondary">
+                    View showcase
+                </a>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">The experience</div>
+
+            <h2>Everything you need to play.</h2>
+
+            <p>
+                More than just a board. A complete chess experience
+                designed to fit naturally into the Minecraft world.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+                <div class="feature-icon">♟</div>
+                <h3>Complete chess mechanics</h3>
+                <p>
+                    All six chess piece types, their unique movement
+                    rules, and the mechanics that make chess what it is.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">▦</div>
+                <h3>Customizable board size</h3>
+                <p>
+                    Change the dimensions of your chess board and
+                    adapt your playing space to your preferences.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">◷</div>
+                <h3>Player timers</h3>
+                <p>
+                    Keep track of the time remaining for each player
+                    with dedicated in-game clock displays.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">♙</div>
+                <h3>Player profiles</h3>
+                <p>
+                    Individual player cards display important
+                    information about each participant during a match.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">⚑</div>
+                <h3>Match controls</h3>
+                <p>
+                    Dedicated actions let players offer a draw
+                    or resign from the current match.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">✦</div>
+                <h3>Classic chess</h3>
+                <p>
+                    Enjoy the familiar rules and strategic depth
+                    of chess without leaving your Minecraft world.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- IN-GAME SHOWCASE -->
+
+<section class="gameplay" id="gameplay">
+    <div class="container">
+
+        <div class="gameplay-layout">
+
+            <div class="gameplay-image">
+                <img
+                    src="ingame.png"
+                    alt="In-game project showcase"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="gameplay-description">
+
+                <div class="eyebrow">Inside Minecraft</div>
+
+                <h2>A familiar game in a new world.</h2>
+
+                <p>
+                    This project brings a dedicated chess system
+                    directly into Minecraft, combining the classic
+                    board game with the game's own environment.
+                </p>
+
+                <p>
+                    Players can customize their board's size,
+                    interact with all the chess pieces, and make use
+                    of a dedicated match interface.
+                </p>
+
+                <p>
+                    Player profile cards, remaining-time displays,
+                    and match controls such as draw offers and
+                    resignations help make every match feel complete.
+                </p>
+
+                <a href="#development" class="button button-primary">
+                    What's coming next?
+                </a>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ADDITIONAL DETAILS -->
+
+<section class="details">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">Built for chess</div>
+
+            <h2>The little details matter.</h2>
+
+            <p>
+                A closer look at the systems that make the experience
+                more than a simple board placed in the world.
+            </p>
+        </div>
+
+        <div class="detail-list">
+
+            <article class="detail">
+                <h3>Piece movement</h3>
+                <p>
+                    Pawns, rooks, knights, bishops, queens, and kings
+                    each follow their respective chess movement rules.
+                </p>
+            </article>
+
+            <article class="detail">
+                <h3>Match information</h3>
+                <p>
+                    Dedicated player cards and clock displays
+                    keep the important match information accessible.
+                </p>
+            </article>
+
+            <article class="detail">
+                <h3>Player interaction</h3>
+                <p>
+                    Players can interact with the match through
+                    dedicated draw and resignation actions.
+                </p>
+            </article>
+
+            <article class="detail">
+                <h3>Flexible dimensions</h3>
+                <p>
+                    Board dimensions can be changed to accommodate
+                    different preferences and playing spaces.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- WORK IN PROGRESS -->
+
+<section class="wip" id="development">
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">Work in progress</div>
+
+            <h2>Something else is coming.</h2>
+
+            <p>
+                We're also working on introducing an enemy to the game.
+                Because apparently, even Minecraft chess needs a little
+                competition. Stay tuned for more developments!
+            </p>
+
+        </div>
+
+        <div class="wip-media">
+            <img
+                src="wip.gif"
+                alt="Upcoming enemy development preview"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="wip-caption">
+            Currently in development
+        </div>
+
+    </div>
+</section>
+
+<!-- CREDITS -->
+
+<section class="credits">
+    <div class="container">
+
+        <div class="credits-inner">
+
+            <div>
+                <h2>Made with a little strategy.</h2>
+
+                <p>
+                    Developed by
+                    <a
+                        href="https://tggamesyt.dev"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="dev-link"
+                    >TGdoesCode</a>,
+                    with WarPlatypus responsible for modeling.
+                    A project bringing together Minecraft, chess,
+                    and creativity.
+                </p>
+            </div>
+
+            <div class="credit-tag">
+                Minecraft Project
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    An independent Minecraft project showcase.
+</footer>
+
+</body>
+</html>

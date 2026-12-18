@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkmate — Minecraft Mod</title>
+
+<style>
+:root {
+    --cream: #EEEED2;
+    --green: #769656;
+    --dark-green: #536B3D;
+    --ink: #252820;
+    --muted: #737767;
+    --dark: #171B16;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav {
+    height: 76px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(37,40,32,.12);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand img {
+    width: 190px;
+    max-height: 58px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.nav-links a {
+    opacity: .7;
+    transition: opacity .2s;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+}
+
+.hero {
+    min-height: 580px;
+    padding: 100px 9%;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(ellipse at 85% 50%, rgba(118,150,86,.2), transparent 55%),
+        var(--cream);
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.eyebrow {
+    color: var(--dark-green);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.06;
+    letter-spacing: -3px;
+    max-width: 750px;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    color: #626858;
+    font-size: 18px;
+    max-width: 570px;
+    margin-bottom: 34px;
+}
+
+.buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 23px;
+    border-radius: 6px;
+    font-weight: 750;
+    font-size: 14px;
+    transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary {
+    background: var(--green);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--dark-green);
+}
+
+.btn-secondary {
+    border: 1px solid rgba(37,40,32,.25);
+}
+
+.section {
+    padding: 100px 9%;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin-bottom: 48px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.features {
+    background: #E5E7CB;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.feature-card {
+    padding: 30px;
+    border-radius: 9px;
+    background: var(--cream);
+    border: 1px solid rgba(37,40,32,.08);
+    min-height: 215px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(37,40,32,.07);
+}
+
+.feature-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: white;
+    font-size: 20px;
+    margin-bottom: 23px;
+}
+
+.feature-card h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.gameplay {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.gameplay-image {
+    overflow: hidden;
+    border-radius: 10px;
+    background: #242820;
+    box-shadow: 0 20px 50px rgba(37,40,32,.13);
+}
+
+.gameplay-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.gameplay-copy h2 {
+    font-size: clamp(32px, 4vw, 47px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.gameplay-copy p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.gameplay-list {
+    list-style: none;
+    display: grid;
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.gameplay-list li {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.gameplay-list li::before {
+    content: "✓";
+    color: white;
+    background: var(--green);
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.interface {
+    background: #E5E7CB;
+}
+
+.interface-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.interface-card {
+    background: var(--cream);
+    padding: 32px;
+    border-radius: 9px;
+}
+
+.interface-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.interface-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.interface-card .tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 6px 11px;
+    background: #DCE4C9;
+    color: var(--dark-green);
+    border-radius: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.wip {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 100px 9%;
+    overflow: hidden;
+}
+
+.wip-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.wip .eyebrow {
+    color: #A7C37E;
+}
+
+.wip h2 {
+    font-size: clamp(35px, 4vw, 52px);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.wip p {
+    color: #B5BBAA;
+    max-width: 490px;
+}
+
+.wip-image {
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse, #303A2B 0%, transparent 70%);
+}
+
+.wip-image img {
+    width: 115%;
+    height: 115%;
+    object-fit: contain;
+    /* Keep the original GIF animation and transparency. */
+    image-rendering: auto;
+    transform: scale(1.05);
+}
+
+footer {
+    background: #11140F;
+    color: #929A88;
+    padding: 27px 9%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+
+footer strong {
+    color: var(--cream);
+}
+
+@media (max-width: 800px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gameplay,
+    .wip-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .gameplay {
+        gap: 35px;
+    }
+
+    .wip-inner {
+        gap: 20px;
+    }
+
+    .wip-image {
+        height: 260px;
+    }
+}
+
+@media (max-width: 550px) {
+    nav {
+        padding: 0 5%;
+    }
+
+    .brand img {
+        width: 145px;
+    }
+
+    .nav-links {
+        gap: 13px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 80px 7%;
+        min-height: 480px;
+    }
+
+    .section {
+        padding: 75px 7%;
+    }
+
+    .feature-grid,
+    .interface-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card {
+        min-height: auto;
+    }
+
+    footer {
+        padding: 25px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a class="brand" href="#home" aria-label="Home">
+        <img src="title.png" alt="Checkmate">
+    </a>
+
+    <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#interface">Interface</a>
+    </div>
+</nav>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">A Minecraft mod · Chess reimagined</div>
+
+        <h1>Bring the game of kings into Minecraft.</h1>
+
+        <p>
+            A new way to play chess, right inside your Minecraft world.
+            Set up your board, challenge your friends, and experience
+            the timeless strategy of chess in a whole new environment.
+        </p>
+
+        <div class="buttons">
+            <a href="#showcase" class="btn btn-primary">Explore the mod</a>
+            <a href="#features" class="btn btn-secondary">Discover features</a>
+        </div>
+    </div>
+</section>
+
+<section class="section features" id="features">
+    <div class="section-heading">
+        <div class="eyebrow">What's included</div>
+        <h2>Everything you need for a proper game.</h2>
+        <p>
+            More than just a board. Checkmate brings the mechanics,
+            customization, and competitive elements of chess into Minecraft.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+            <div class="feature-icon">▦</div>
+            <h3>Customizable board</h3>
+            <p>
+                Change the board's size to suit your preferences
+                and create your own chess-playing space.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">♟</div>
+            <h3>Complete piece set</h3>
+            <p>
+                All six chess piece types are represented,
+                each with their own role and movement rules.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">♜</div>
+            <h3>Chess mechanics</h3>
+            <p>
+                Enjoy the rules that make chess what it is,
+                from standard movement to special interactions.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">◷</div>
+            <h3>Player timers</h3>
+            <p>
+                Keep track of the remaining time for each player
+                and bring a competitive edge to every match.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">♔</div>
+            <h3>Player profiles</h3>
+            <p>
+                Dedicated player cards display the participants
+                and provide a clear overview of the match.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-icon">⚑</div>
+            <h3>Match controls</h3>
+            <p>
+                Manage your games with dedicated options
+                for offering a draw or resigning a match.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section class="section" id="showcase">
+    <div class="gameplay">
+        <div class="gameplay-image">
+            <img src="ingame.png" alt="Checkmate Minecraft mod in-game showcase">
+        </div>
+
+        <div class="gameplay-copy">
+            <div class="eyebrow">Inside the game</div>
+
+            <h2>Chess meets the Minecraft world.</h2>
+
+            <p>
+                Checkmate introduces a fully playable chess experience
+                directly into Minecraft. It combines a customizable
+                chess board with the familiar rules and mechanics of
+                traditional chess.
+            </p>
+
+            <p>
+                Whether you're playing casually with a friend or
+                trying to outthink your opponent in a timed match,
+                the mod brings a different kind of competition
+                to your Minecraft experience.
+            </p>
+
+            <ul class="gameplay-list">
+                <li>Adjustable board dimensions</li>
+                <li>Complete set of chess pieces</li>
+                <li>Traditional chess gameplay</li>
+                <li>Integrated match interface</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section interface" id="interface">
+    <div class="section-heading">
+        <div class="eyebrow">The match interface</div>
+        <h2>Know where you stand.</h2>
+        <p>
+            Important match information and controls are presented
+            through dedicated interface elements.
+        </p>
+    </div>
+
+    <div class="interface-grid">
+
+        <article class="interface-card">
+            <h3>Player profile cards</h3>
+            <p>
+                Each participant gets their own profile card,
+                making it easy to identify both players and
+                keep track of who's involved in the match.
+            </p>
+            <span class="tag">Player information</span>
+        </article>
+
+        <article class="interface-card">
+            <h3>Remaining time</h3>
+            <p>
+                Dedicated clocks display the time left for
+                each participant, adding another layer of
+                pressure and strategy to your games.
+            </p>
+            <span class="tag">Match timers</span>
+        </article>
+
+        <article class="interface-card">
+            <h3>Draw offers</h3>
+            <p>
+                Not every match needs a winner. Players can
+                use the draw option to propose ending
+                the game peacefully.
+            </p>
+            <span class="tag">Draw action</span>
+        </article>
+
+        <article class="interface-card">
+            <h3>Resignation</h3>
+            <p>
+                When a player decides the game is over,
+                the resignation control provides a direct
+                way to concede the match.
+            </p>
+            <span class="tag">Resign action</span>
+        </article>
+
+    </div>
+</section>
+
+<section class="wip">
+    <div class="wip-inner">
+
+        <div>
+            <div class="eyebrow">What's next · Work in progress</div>
+
+            <h2>Something else is lurking around the corner.</h2>
+
+            <p>
+                We're also working on introducing an enemy to the game.
+                Because what's a Minecraft experience without something
+                trying to ruin your day? Stay tuned for more updates
+                as this feature takes shape.
+            </p>
+        </div>
+
+        <div class="wip-image">
+            <img src="wip.gif" alt="Upcoming enemy concept">
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <span><strong>Checkmate</strong> · A Minecraft mod</span>
+    <span>Created by TGdoesCode</span>
+    <span>© 2026</span>
+</footer>
+
+</body>
+</html>
